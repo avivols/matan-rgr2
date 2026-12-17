@@ -1,0 +1,49 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+
+\definecolor{ink}{HTML}{14283D}
+\definecolor{accent}{HTML}{2457A6}
+\definecolor{pale}{HTML}{EAF2FF}
+
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{block title}{fg=white,bg=accent}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\title{Название работы}
+\subtitle{РГР №2 по математическому анализу}
+\author{Имя Фамилия \and Имя Фамилия \and Имя Фамилия}
+\institute{Университет ИТМО}
+\date{2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+\begin{frame}{Заголовок слайда}
+  Текст слайда.
+\end{frame}
+
+\begin{frame}{Слайд с формулой}
+  \begin{block}{Название формулы}
+    % Вставьте формулу между \[ и \].
+  \end{block}
+\end{frame}
+
+\begin{frame}{Слайд с рисунком}
+  \centering
+  % Уберите знак % перед командой, когда добавите картинку.
+  % \includegraphics[width=0.8\linewidth]{figures/image.png}
+\end{frame}
+
+\end{document}
