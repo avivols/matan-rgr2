@@ -88,8 +88,56 @@
   \end{block}
 \end{frame}
 
+% C4. Непрерывный график бесконечной длины
+\begin{frame}{Непрерывный график бесконечной длины}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.61\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{figures/c4-curve.png}
+    \end{column}
+    \begin{column}{0.36\textwidth}
+      \[
+        f(x)=
+        \begin{cases}
+          x\sin(1/x), & x>0,\\
+          0, & x=0.
+        \end{cases}
+      \]
+      \[
+        |f(x)|\le x.
+      \]
+      Поэтому \(f(x)\to 0=f(0)\) при \(x\to 0+\).
+    \end{column}
+  \end{columns}
+\end{frame}
+
+\begin{frame}{Почему длина графика бесконечна?}
+  Выберем точки, в которых график попеременно касается
+  прямых \(y=x\) и \(y=-x\):
+  \[
+    x_k=\frac{1}{\pi/2+\pi k},
+    \qquad f(x_k)=(-1)^k x_k.
+  \]
+
+  Длина каждой хорды не меньше разности ординат по модулю:
+  \[
+    |f(x_k)-f(x_{k+1})|=x_k+x_{k+1}.
+  \]
+
+  \begin{block}{Оценка длины вписанной ломаной}
+    \[
+      S_N\ge\sum_{k=1}^{N}x_k
+      \ge\frac{1}{\pi}\sum_{k=1}^{N}\frac{1}{k+1}
+      \xrightarrow[N\to\infty]{}+\infty.
+    \]
+    Значит, \(L=\sup_P S(P)=+\infty\).
+  \end{block}
+\end{frame}
+
 % Здесь можно добавить слайды остальных участников.
 % Пример вставки изображения по пути в репозитории:
 % \includegraphics[width=0.8\linewidth]{figures/curve.png}
+
+
 
 \end{document}
