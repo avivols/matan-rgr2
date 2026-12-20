@@ -153,6 +153,43 @@
     $ds = \sqrt{(r(\varphi))^2 + (r'(\varphi))^2}\,d\varphi$.
 \end{itemize}
 
+\section*{B5. Длина кривой и расстояние между её концами}
+
+Для гладкой кривой $\mathbf r(t)$, $t\in[a,b]$, длина удовлетворяет неравенству
+\[
+  L \ge \|\mathbf r(b) - \mathbf r(a)\|,
+\]
+так как разбиение $\{a,b\}$ даёт вписанную ломаную из одного отрезка (хорды), а $L = \sup_P S(P)$.
+
+Если $\mathbf r(b) = \mathbf r(a)$, равенство $L = 0$ возможно лишь при $\mathbf r'(t)\equiv \mathbf 0$.
+Пусть $\mathbf v = \mathbf r(b) - \mathbf r(a) \ne \mathbf 0$ и $\mathbf e = \mathbf v / \|\mathbf v\|$. Тогда
+\[
+  \|\mathbf r(b) - \mathbf r(a)\| = \int_a^b \bigl(\mathbf r'(t)\cdot\mathbf e\bigr)\,dt
+  \le \int_a^b \|\mathbf r'(t)\|\,dt = L.
+\]
+Равенство достигается тогда и только тогда, когда $\mathbf r'(t)\cdot\mathbf e = \|\mathbf r'(t)\|$ для всех $t\in[a,b]$, то есть $\mathbf r'(t) = \lambda(t)\mathbf e$ с $\lambda(t)\ge 0$. Интегрируя, получаем $\mathbf r(t) = \mathbf r(a) + \mu(t)\mathbf e$ с неубывающей $\mu(t)$ — отрезок с монотонной параметризацией.
+
+\section*{C1. Длина витка винтовой линии}
+
+Для кривой $x = a\cos t$, $y = a\sin t$, $z = bt$ ($a,b>0$) на одном витке $t\in[0,2\pi]$ имеем
+$\|\mathbf r'(t)\| = \sqrt{a^2 + b^2}$, поэтому
+\[
+  L = \int_0^{2\pi}\sqrt{a^2 + b^2}\,dt = 2\pi\sqrt{a^2 + b^2} = \sqrt{(2\pi a)^2 + h^2},
+\]
+где $h = 2\pi b$ — шаг витка. При развёртке цилиндра виток становится гипотенузой треугольника с катетами $2\pi a$ и $h$.
+
+\section*{C2. Длина кардиоиды}
+
+Для кардиоиды $r = a(1+\cos\varphi)$, $\varphi\in[0,2\pi]$, $a>0$:
+\[
+  r^2 + (r')^2 = a^2(1+\cos\varphi)^2 + a^2\sin^2\varphi = 2a^2(1+\cos\varphi) = 4a^2\cos^2\frac{\varphi}{2}.
+\]
+При извлечении корня сохраняем модуль:
+\[
+  L = \int_0^{2\pi} 2a\left|\cos\frac{\varphi}{2}\right| d\varphi
+  = 2a\int_0^{\pi}\cos\frac{\varphi}{2}\,d\varphi - 2a\int_{\pi}^{2\pi}\cos\frac{\varphi}{2}\,d\varphi = 8a.
+\]
+
 \section*{C4. Непрерывная функция с графиком бесконечной длины}
 
 Рассмотрим функцию \(f\colon [0,1]\to\mathbb R\),
@@ -205,43 +242,6 @@
 Последняя сумма неограниченно растёт при \(N\to\infty\),
 поскольку гармонический ряд расходится. Значит, длины вписанных
 ломаных не ограничены сверху, и длина графика равна \(+\infty\).
-
-\section*{B5. Длина кривой и расстояние между её концами}
-
-Для гладкой кривой $\mathbf r(t)$, $t\in[a,b]$, длина удовлетворяет неравенству
-\[
-  L \ge \|\mathbf r(b) - \mathbf r(a)\|,
-\]
-так как разбиение $\{a,b\}$ даёт вписанную ломаную из одного отрезка (хорды), а $L = \sup_P S(P)$.
-
-Если $\mathbf r(b) = \mathbf r(a)$, равенство $L = 0$ возможно лишь при $\mathbf r'(t)\equiv \mathbf 0$.
-Пусть $\mathbf v = \mathbf r(b) - \mathbf r(a) \ne \mathbf 0$ и $\mathbf e = \mathbf v / \|\mathbf v\|$. Тогда
-\[
-  \|\mathbf r(b) - \mathbf r(a)\| = \int_a^b \bigl(\mathbf r'(t)\cdot\mathbf e\bigr)\,dt
-  \le \int_a^b \|\mathbf r'(t)\|\,dt = L.
-\]
-Равенство достигается тогда и только тогда, когда $\mathbf r'(t)\cdot\mathbf e = \|\mathbf r'(t)\|$ для всех $t\in[a,b]$, то есть $\mathbf r'(t) = \lambda(t)\mathbf e$ с $\lambda(t)\ge 0$. Интегрируя, получаем $\mathbf r(t) = \mathbf r(a) + \mu(t)\mathbf e$ с неубывающей $\mu(t)$ — отрезок с монотонной параметризацией.
-
-\section*{C1. Длина витка винтовой линии}
-
-Для кривой $x = a\cos t$, $y = a\sin t$, $z = bt$ ($a,b>0$) на одном витке $t\in[0,2\pi]$ имеем
-$\|\mathbf r'(t)\| = \sqrt{a^2 + b^2}$, поэтому
-\[
-  L = \int_0^{2\pi}\sqrt{a^2 + b^2}\,dt = 2\pi\sqrt{a^2 + b^2} = \sqrt{(2\pi a)^2 + h^2},
-\]
-где $h = 2\pi b$ — шаг витка. При развёртке цилиндра виток становится гипотенузой треугольника с катетами $2\pi a$ и $h$.
-
-\section*{C2. Длина кардиоиды}
-
-Для кардиоиды $r = a(1+\cos\varphi)$, $\varphi\in[0,2\pi]$, $a>0$:
-\[
-  r^2 + (r')^2 = a^2(1+\cos\varphi)^2 + a^2\sin^2\varphi = 2a^2(1+\cos\varphi) = 4a^2\cos^2\frac{\varphi}{2}.
-\]
-При извлечении корня сохраняем модуль:
-\[
-  L = \int_0^{2\pi} 2a\left|\cos\frac{\varphi}{2}\right| d\varphi
-  = 2a\int_0^{\pi}\cos\frac{\varphi}{2}\,d\varphi - 2a\int_{\pi}^{2\pi}\cos\frac{\varphi}{2}\,d\varphi = 8a.
-\]
 
 \section*{C5. «Лестничный» парадокс}
 
