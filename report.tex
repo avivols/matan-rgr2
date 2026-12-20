@@ -1,0 +1,142 @@
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage[margin=25mm]{geometry}
+
+\pagestyle{plain}
+
+\begin{document}
+
+\begin{titlepage}
+  \centering
+  Университет ИТМО\par
+  \vfill
+
+  {\Large Расчётно-графическая работа №2\\[0.4em]
+  по математическому анализу\par}
+
+  \medskip
+  Вариант 2\par
+  \bigskip
+  {\large Длина кривой и криволинейный интеграл первого рода\par}
+
+  \vfill
+  \begin{flushright}
+    Выполнили:\\
+    Имя Фамилия\\
+    Имя Фамилия\\
+    Имя Фамилия\\[1em]
+    Преподаватель:\\
+    должность, И. О. Фамилия
+  \end{flushright}
+  \par\vfill
+
+  Санкт-Петербург, 2026
+\end{titlepage}
+
+\section*{A1. Длина кривой}
+
+Пусть кривая задана векторной функцией \(\mathbf r(t)\),
+где \(t\in[a,b]\). Будем считать, что все координаты
+\(\mathbf r(t)\) имеют непрерывные производные на отрезке \([a,b]\).
+
+Рассмотрим разбиение \(P:\ a=t_0<t_1<\dots<t_n=b\) и соединим
+соседние точки \(\mathbf r(t_i)\) отрезками. Длина полученной
+вписанной ломаной равна
+\[
+  S(P)=\sum_{i=1}^{n}
+    \|\mathbf r(t_i)-\mathbf r(t_{i-1})\|.
+\]
+Длиной кривой называется верхняя грань длин всех вписанных ломаных:
+\[
+  L=\sup_P S(P).
+\]
+Обозначим \(\Delta t_i=t_i-t_{i-1}\) и \(|P|=\max_i\Delta t_i\).
+
+\subsection*{Верхняя оценка для длин ломаных}
+
+Применим формулу Ньютона--Лейбница к каждой координате
+\(\mathbf r\), а затем воспользуемся неравенством треугольника
+для интеграла:
+\[
+  \|\mathbf r(t_i)-\mathbf r(t_{i-1})\|
+  =\left\|\int_{t_{i-1}}^{t_i}\mathbf r'(t)\,dt\right\|
+  \le \int_{t_{i-1}}^{t_i}\|\mathbf r'(t)\|\,dt.
+\]
+Суммируя по всем звеньям ломаной, получаем
+\[
+  S(P)\le \int_a^b\|\mathbf r'(t)\|\,dt.
+\]
+Это неравенство выполняется для любого разбиения \(P\).
+Следовательно,
+\[
+  L\le \int_a^b\|\mathbf r'(t)\|\,dt.
+\]
+
+\subsection*{Приближение длин ломаных к интегралу}
+
+Векторная функция \(\mathbf r'\) непрерывна на отрезке \([a,b]\)
+и поэтому равномерно непрерывна на нём. Значит, для каждого
+\(\varepsilon>0\) найдётся \(\delta>0\) такое, что при
+\(|P|<\delta\) на каждом отрезке \([t_{i-1},t_i]\) выполняется
+\[
+  \|\mathbf r'(t)-\mathbf r'(t_{i-1})\|<\varepsilon.
+\]
+По формуле Ньютона--Лейбница
+\[
+  \mathbf r(t_i)-\mathbf r(t_{i-1})
+  -\mathbf r'(t_{i-1})\Delta t_i
+  =
+  \int_{t_{i-1}}^{t_i}
+    \bigl(\mathbf r'(t)-\mathbf r'(t_{i-1})\bigr)\,dt.
+\]
+Норма правой части не превосходит \(\varepsilon\Delta t_i\).
+По неравенству
+\(\bigl|\|\mathbf u\|-\|\mathbf v\|\bigr|
+\le\|\mathbf u-\mathbf v\|\) получаем
+\[
+  \left|
+    \|\mathbf r(t_i)-\mathbf r(t_{i-1})\|
+    -\|\mathbf r'(t_{i-1})\|\Delta t_i
+  \right|
+  \le \varepsilon\Delta t_i.
+\]
+Следовательно,
+\[
+  \left| S(P)-
+    \sum_{i=1}^{n}\|\mathbf r'(t_{i-1})\|\Delta t_i
+  \right|
+  \le \varepsilon\sum_{i=1}^{n}\Delta t_i
+  =\varepsilon(b-a).
+\]
+При \(|P|\to0\) разность стремится к нулю, а сумма Римана
+для непрерывной функции \(\|\mathbf r'(t)\|\) стремится к интегралу.
+Таким образом,
+\[
+  S(P)\longrightarrow \int_a^b\|\mathbf r'(t)\|\,dt.
+\]
+Из \(S(P)\le L\) следует
+\(\int_a^b\|\mathbf r'(t)\|\,dt\le L\).
+Совмещая эту оценку с предыдущей, получаем
+\[
+  \boxed{L=\int_a^b\|\mathbf r'(t)\|\,dt.}
+\]
+
+\subsection*{Дифференциал длины дуги}
+
+Обозначим через \(s(t)\) длину участка кривой, соответствующего
+отрезку параметра \([a,t]\). По выведенной формуле
+\[
+  s(t)=\int_a^t\|\mathbf r'(u)\|\,du.
+\]
+Поскольку подынтегральная функция непрерывна, по формуле
+дифференцирования интеграла с переменным верхним пределом
+\(s'(t)=\|\mathbf r'(t)\|\). Отсюда
+\[
+  ds=\|\mathbf r'(t)\|\,dt.
+\]
+
+\end{document}

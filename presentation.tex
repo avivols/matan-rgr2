@@ -1,0 +1,95 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+
+\usepackage[T2A]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[russian]{babel}
+\usepackage{amsmath}
+\usepackage{graphicx}
+\usepackage{tikz}
+
+\definecolor{ink}{HTML}{14283D}
+\definecolor{accent}{HTML}{2457A6}
+\definecolor{pale}{HTML}{EAF2FF}
+
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=accent}
+\setbeamercolor{block title}{fg=white,bg=accent}
+\setbeamercolor{block body}{fg=ink,bg=pale}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\title{Длина кривой и криволинейный\\ интеграл первого рода}
+\subtitle{РГР №2 по математическому анализу. Вариант 2}
+\author{Имя Фамилия \and Имя Фамилия \and Имя Фамилия}
+\institute{Университет ИТМО}
+\date{2026}
+
+\begin{document}
+
+\begin{frame}[plain]
+  \titlepage
+\end{frame}
+
+% A1. Определение и вывод формулы длины
+\begin{frame}{Как определить длину кривой?}
+  Пусть \(\mathbf r(t)\) задаёт кривую на \([a,b]\).
+  По разбиению \(P:\ a=t_0<\dots<t_n=b\) строим вписанную ломаную.
+
+  \medskip
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{0.46\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1.05cm,y=1.05cm]
+        \draw[accent,very thick]
+          plot[domain=0:4,samples=60] (\x,{0.25*\x*(4-\x)});
+        \draw[ink,thick,dashed] (0,0) -- (1,0.75) -- (3,0.75) -- (4,0);
+        \foreach \x/\y in {0/0,1/0.75,3/0.75,4/0}
+          \fill[ink] (\x,\y) circle (1.7pt);
+        \node[below] at (0,0) {\(\mathbf r(a)\)};
+        \node[below] at (4,0) {\(\mathbf r(b)\)};
+      \end{tikzpicture}
+
+      {\small Пунктиром показана вписанная ломаная.}
+    \end{column}
+    \begin{column}{0.51\textwidth}
+      Длина ломаной
+      \[
+        S(P)=\sum_{i=1}^{n}
+        \|\mathbf r(t_i)-\mathbf r(t_{i-1})\|.
+      \]
+    \end{column}
+  \end{columns}
+
+  \begin{block}{Длина кривой}
+    \(L=\sup_P S(P)\) — наименьшая верхняя граница длин
+    всех вписанных ломаных.
+  \end{block}
+\end{frame}
+
+\begin{frame}{От ломаных к интегралу}
+  \begin{enumerate}
+    \item Для каждой хорды по неравенству треугольника
+      \[
+        \|\mathbf r(t_i)-\mathbf r(t_{i-1})\|
+        \le \int_{t_{i-1}}^{t_i}\|\mathbf r'(t)\|\,dt.
+      \]
+      Поэтому интеграл по \([a,b]\) ограничивает сверху все \(S(P)\).
+    \item На коротком участке вектор скорости мало меняется.
+      При измельчении разбиения \(S(P)\) приближается к сумме Римана
+      \(\sum_i\|\mathbf r'(t_{i-1})\|\Delta t_i\).
+  \end{enumerate}
+
+  \begin{block}{Формула длины гладкой кривой}
+    \[
+      L=\int_a^b\|\mathbf r'(t)\|\,dt,
+      \qquad ds=\|\mathbf r'(t)\|\,dt.
+    \]
+  \end{block}
+\end{frame}
+
+% Здесь можно добавить слайды остальных участников.
+% Пример вставки изображения по пути в репозитории:
+% \includegraphics[width=0.8\linewidth]{figures/curve.png}
+
+\end{document}
