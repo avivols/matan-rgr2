@@ -88,6 +88,15 @@
   \end{block}
 \end{frame}
 
+% A1 (продолжение): формулы для ds
+\begin{frame}{Формулы для ds}
+  \[
+    ds = \sqrt{1+(y')^2}\,dx, \quad
+    ds = \sqrt{x'^2+y'^2+z'^2}\,dt, \quad
+    ds = \sqrt{r^2+r'^2}\,d\varphi.
+  \]
+\end{frame}
+
 % C4. Непрерывный график бесконечной длины
 \begin{frame}{Непрерывный график бесконечной длины}
   \begin{columns}[c,onlytextwidth]
@@ -138,6 +147,37 @@
 % Пример вставки изображения по пути в репозитории:
 % \includegraphics[width=0.8\linewidth]{figures/curve.png}
 
+% B5: оценка хордой
+\begin{frame}{Оценка длины хордой (B5)}
+  \begin{block}{Неравенство B5}
+    \(L \ge \|\mathbf r(b)-\mathbf r(a)\|\). Равенство — только для отрезка с монотонной параметризацией (иначе \(\mathbf r'(t)\cdot\mathbf e < \|\mathbf r'(t)\|\) на части отрезка).
+  \end{block}
+\end{frame}
 
+% C1 и C2
+\begin{frame}{Винтовая линия (C1) и кардиоида (C2)}
+  \begin{columns}[t,onlytextwidth]
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Винтовая линия}
+        \(x=a\cos t,\; y=a\sin t,\; z=bt\).\\
+        \(L = 2\pi\sqrt{a^2+b^2} = \sqrt{(2\pi a)^2+h^2}\).
+      \end{block}
+    \end{column}
+    \begin{column}{0.48\textwidth}
+      \begin{block}{Кардиоида \(r=a(1+\cos\varphi)\)}
+        \(\sqrt{r^2+r'^2} = 2a|\cos(\varphi/2)|\).\\
+        Учитываем знак модуля на \([0,2\pi]\): \(L = 8a\).
+      \end{block}
+    \end{column}
+  \end{columns}
+\end{frame}
+
+% C5
+\begin{frame}{«Лестничный» парадокс (C5)}
+  Ломаные с шагом \(1/n\) сходятся к диагонали \(y=x\) равномерно, но \(L_n = 2 \not\to \sqrt{2}\).
+  \begin{block}{Причина и условие}
+    Равномерная сходимость функций не даёт сходимости производных. Нужна сходимость в \(C^1\) (равномерно сходятся и сами кривые, и производные).
+  \end{block}
+\end{frame}
 
 \end{document}
