@@ -143,6 +143,85 @@
   \end{block}
 \end{frame}
 
+
+
+% A2. Криволинейный интеграл первого рода (Маша)
+\begin{frame}{Криволинейный интеграл первого рода}
+  Представим тонкую проволоку в форме кривой \(L\).
+  Пусть \(f(x,y,z)\) --- линейная плотность, а \(ds\) --- малый
+  элемент длины. Масса малого участка равна \(f\,ds\).
+
+  \begin{block}{Определение}
+    \[
+      \int_L f\,ds
+      =\lim_{\max\Delta s_i\to0}
+      \sum_{i=1}^{n}f(M_i)\Delta s_i.
+    \]
+    Интеграл складывает вклад всех малых участков кривой.
+  \end{block}
+  Если \(f\) --- плотность проволоки, интеграл даёт её полную массу.
+\end{frame}
+
+\begin{frame}{Формула и свойства интеграла}
+  Для параметризации \(\mathbf r(t)=(x(t),y(t),z(t))\):
+  \[
+    ds=\|\mathbf r'(t)\|dt,\qquad
+    \boxed{\int_L f\,ds
+    =\int_a^b f(\mathbf r(t))\|\mathbf r'(t)\|\,dt.}
+  \]
+  \small
+  \textbf{Основные свойства:}
+  \[
+    \int_L(\alpha f+\beta g)\,ds
+    =\alpha\int_Lf\,ds+\beta\int_Lg\,ds,
+  \]
+  \[
+    \int_Lf\,ds=\int_{L_1}f\,ds+\int_{L_2}f\,ds,
+    \qquad
+    \left|\int_Lf\,ds\right|\le\int_L|f|\,ds\le Ml.
+  \]
+  Интеграл не зависит от направления обхода и допустимой
+  параметризации кривой.
+\end{frame}
+
+\begin{frame}{Полуокружность: масса и центр масс}
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{0.54\textwidth}
+      Для однородной проволоки радиуса \(R\):
+      \[
+        x=R\cos t,\quad y=R\sin t,\quad
+        ds=R\,dt,\quad 0\le t\le\pi.
+      \]
+      \[
+        m=\int_L\lambda\,ds
+        =\boxed{\lambda\pi R}.
+      \]
+      \[
+        x_c=0,\qquad
+        y_c=\frac{1}{m}\int_Ly\lambda\,ds
+        =\boxed{\frac{2R}{\pi}}.
+      \]
+      \[
+        (x_c,y_c)=\left(0,\frac{2R}{\pi}\right).
+      \]
+    \end{column}
+    \begin{column}{0.43\textwidth}
+      \centering
+      \begin{tikzpicture}[scale=1.05]
+        \draw[->] (-1.25,0)--(1.35,0) node[right] {\(x\)};
+        \draw[->] (0,-0.12)--(0,1.35) node[above] {\(y\)};
+        \draw[very thick,accent,domain=0:180,samples=100]
+          plot ({cos(\x)},{sin(\x)});
+        \fill[accent] (0,0.6366) circle (2.5pt);
+        \node[right] at (0.04,0.64) {\(\displaystyle y_c=\frac{2R}{\pi}\)};
+      \end{tikzpicture}
+      \small Центр масс лежит на оси симметрии, но не на дуге.
+    \end{column}
+  \end{columns}
+\end{frame}
+
+
+
 % Здесь можно добавить слайды остальных участников.
 % Пример вставки изображения по пути в репозитории:
 % \includegraphics[width=0.8\linewidth]{figures/curve.png}
@@ -178,6 +257,27 @@
   \begin{block}{Причина и условие}
     Равномерная сходимость функций не даёт сходимости производных. Нужна сходимость в \(C^1\) (равномерно сходятся и сами кривые, и производные).
   \end{block}
+\end{frame}
+
+
+
+\begin{frame}{Нулевой интеграл неотрицательной функции (C6)}
+  \begin{block}{Утверждение}
+    Если \(f\ge0\), функция \(f\) непрерывна на кривой \(L\) и
+    \(\displaystyle\int_L f\,ds=0\), то \(f\equiv0\) на \(L\).
+  \end{block}
+  \small
+  \textbf{Идея доказательства от противного:}
+  \begin{enumerate}
+    \item Предположим, что в некоторой точке \(M_0\)
+      \(f(M_0)>0\).
+    \item По непрерывности рядом с \(M_0\) найдётся участок ненулевой
+      длины, где \(f\) остаётся положительной.
+    \item Интеграл по этому участку положителен. Так как на остальной
+      кривой \(f\ge0\), интеграл по всей кривой тоже положителен.
+  \end{enumerate}
+  Получили противоречие с условием \(\int_L f\,ds=0\).
+  Следовательно, \(f\equiv0\).
 \end{frame}
 
 \end{document}
